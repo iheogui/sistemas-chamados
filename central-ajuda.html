@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Ajuda - SpiderWinTech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <a href="abrir-chamado.html" class="voltar">⬅</a>
+
+    <h1 class="empresa">🕷️ SpiderWintech</h1>
+    <h2 class="titulo">Central de Ajuda</h2>
+
+    <hr style="margin: 10px 0 25px; border: none; border-top: 2px solid #4b0082;">
+
+    <h3 style="color: red; font-weight: 700; margin-bottom: 10px;">Dúvidas Frequentes</h3>
+
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px;">
+      <div style="font-size: 22px;">➡️</div>
+      <p style="font-size: 14px;">Ainda precisa de ajuda? Consulte os tópicos a seguir já discutidos previamente!</p>
+    </div>
+
+    <!-- IMAGEM REMOVIDA COMO PEDIDO -->
+
+    <h2 style="text-align: center; margin-bottom: 25px;">Olá, como podemos ajudar?</h2>
+
+    <!-- LISTA DE BOTÕES HORIZONTAIS COM ACCORDION -->
+    <div class="faq-container">
+
+      <!-- 1 -->
+      <button class="faq-btn">Como configurar a impressora? ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie a impressora ou desligue da tomada.  
+           Se ainda assim não resolver, abra um chamado.</p>
+      </div>
+
+      <!-- 2 -->
+      <button class="faq-btn">Excel — primeiros passos ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie a máquina.<br>- Abra e feche o aplicativo.</p>
+      </div>
+
+      <!-- 3 -->
+      <button class="faq-btn">Problemas com Switch? ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie o roteador.  
+           Caso não resolva, abra um chamado.</p>
+      </div>
+
+      <!-- 4 -->
+      <button class="faq-btn">Conexão lenta? ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie a máquina.<br>- Retire o cabo de rede e conecte novamente.</p>
+      </div>
+
+      <!-- 5 -->
+      <button class="faq-btn">Máquina com sinais de lentidão? ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie a máquina.</p>
+      </div>
+
+      <!-- 6 -->
+      <button class="faq-btn">Login de domínio ➕</button>
+      <div class="faq-content">
+        <p><b>O que pode ser feito antes de abrir um chamado:</b></p>
+        <p>- Reinicie a máquina.<br>
+           - Verifique se a senha está correta.<br>
+           - Verifique o nome do usuário.</p>
+      </div>
+
+    </div>
+
+    <button class="btn-primary" style="margin-top: 25px;" onclick="voltarChamado()">Voltar</button>
+  </div>
+
+  <script>
+    function voltarChamado() {
+      window.location.href = "abrir-chamado.html";
+    }
+
+    // SISTEMA DE ACCORDION
+    const buttons = document.querySelectorAll(".faq-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+
+        // Fecha todos os outros ao abrir outro
+        buttons.forEach(outroBtn => {
+          if (outroBtn !== btn) {
+            outroBtn.classList.remove("active");
+            outroBtn.nextElementSibling.style.maxHeight = null;
+          }
+        });
+
+        // Alterna o botão clicado
+        btn.classList.toggle("active");
+        const content = btn.nextElementSibling;
+
+        if (btn.classList.contains("active")) {
+          content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+          content.style.maxHeight = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+

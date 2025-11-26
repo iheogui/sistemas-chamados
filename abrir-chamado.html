@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrir Novo Chamado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="empresa">🕷️ SpiderWintech</h1>
+    
+    <h2>Abrir Novo Chamado</h2>
+
+    <form id="formChamado">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" required>
+
+      <label>Setores</label>
+      <div class="categoria-buttons">
+        <button type="button" class="categoria-btn" data-value="ADM">ADM</button>
+        <button type="button" class="categoria-btn" data-value="RH">RH</button>
+        <button type="button" class="categoria-btn" data-value="Fiscal">Fiscal</button>
+        <button type="button" class="categoria-btn" data-value="Outros">Outros</button>
+      </div>
+      
+      <!-- Campo escondido inicialmente -->
+      <div id="outrosCampo" class="hidden">
+        <input type="text" id="outraCategoria" placeholder="Digite a categoria..." />
+      </div>
+      
+      <input type="hidden" id="categoria" required>
+
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" rows="4" required></textarea>
+
+      <label for="arquivo">Anexar arquivo</label>
+      <div class="arquivo-container">
+        <input type="file" id="arquivo">
+      </div>
+
+      <div class="botoes-chamado">
+        <button type="submit" class="btn-salvar">Salvar</button>
+        <button type="button" class="btn-cancelar" onclick="voltarLogin()">Cancelar</button>
+      </div>
+
+      <!-- Botão MENU abaixo -->
+      <button type="button" class="btn-primary" onclick="abrirMenu()">MENU</button>
+    </form>
+  </div>
+
+  <!-- Menu Modal -->
+  <div id="menuModal" class="menu-modal">
+    <div class="menu-content">
+      <h3>Menu</h3>
+      <div class="menu-buttons">
+        <button onclick="irParaChamados()">📋 Seus Chamados</button>
+        <button onclick="irParaAjuda()">🕷️ Central de Ajuda</button>
+              </div>
+    </div>
+  </div>
+
+  <script>
+    function voltarLogin() {
+      window.location.href = "login.html";
+    }
+
+    function abrirMenu() {
+      document.getElementById("menuModal").style.display = "flex";
+    }
+
+    function irParaChamados() {
+      window.location.href = "seus-chamados.html";
+    }
+
+    function irParaAjuda() {
+      window.location.href = "central-ajuda.html";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("menuModal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+  <script src="abrir-chamado.js"></script>
+</body>
+</html>
+

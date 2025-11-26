@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Usuário</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="cadastro-body">
+  <div class="container">
+    <!-- Seta removida -->
+    <!--<a href="index.html" class="voltar">←</a>-->
+    
+    <h1>Cadastro de Usuário</h1>
+
+    <form id="cadastroForm" novalidate>
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" required />
+
+      <label for="sobrenome">Sobrenome</label>
+      <input id="sobrenome" type="text" required />
+
+      <label for="celular">Telefone</label>
+      <input id="celular" type="tel" placeholder="(11) 99999-9999" maxlength="20" required />
+
+      <label for="cpf">CPF</label>
+      <input id="cpf" type="text" placeholder="000.000.000-00" maxlength="14" required />
+
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required />
+
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" required />
+
+      <label for="confirmarSenha">Confirmar Senha</label>
+      <input id="confirmarSenha" type="password" required />
+
+      <!-- Checkbox de termos -->
+      <div class="termos">
+        <input type="checkbox" id="aceito-termos">
+        <label for="aceito-termos">Eu Li e Concordo com os Termos de Uso</label>
+      </div>
+
+      <!-- Botão Cadastrar-se -->
+      <button type="submit" class="btn-primary" disabled>Cadastrar-se</button>
+
+      <!-- Botão Voltar -->
+      <button type="button" class="btn-secondary btn-voltar" onclick="window.history.back();">Voltar</button>
+    </form>
+  </div>
+
+  <script>
+    const termos = document.getElementById("aceito-termos");
+    const btnCadastrar = document.querySelector(".btn-primary");
+
+    termos.addEventListener("change", () => {
+        btnCadastrar.disabled = !termos.checked;
+    });
+  </script>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>
+

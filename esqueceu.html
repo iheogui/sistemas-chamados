@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Senha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fundo-roxo-escuro">
+  <div class="container">
+    <h2>Recuperar Senha</h2>
+    <p>Digite seu e-mail para recuperar o acesso:</p>
+
+    <form id="esqueciForm">
+      <label for="emailRecuperar">E-mail:</label>
+      <input type="email" id="emailRecuperar" required placeholder="exemplo@email.com">
+      <button type="submit" class="btn-primary">Enviar link</button>
+    </form>
+
+    <button onclick="window.location.href='login.html'" class="btn-secondary">Voltar</button>
+  </div>
+
+  <script src="esqueceu.js"></script>
+</body>
+</html>

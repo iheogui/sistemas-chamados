@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seus Chamados</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* pequenos ajustes específicos para tooltip dentro do quadrado */
+    .container-chamados { background:#fff;border-radius:16px;padding:30px;max-width:1200px;margin:40px auto;box-shadow:0 4px 10px rgba(0,0,0,.1) }
+    .tabela-chamados{width:100%;border-collapse:collapse}
+    .tabela-chamados th,.tabela-chamados td{border:1px solid #ccc;padding:12px 14px;text-align:center}
+    .status{position:relative;font-size:18px;cursor:default}
+    .status.pending{color:#f1c40f} /* amarelo */
+    .status.open{color:#000} /* preto */
+    .tooltip { position:absolute; background:#333; color:#fff; padding:6px 8px; border-radius:6px; font-size:12px; top:50%; left:110%; transform: translateY(-50%); white-space:nowrap; box-shadow:0 6px 14px rgba(0,0,0,.15); display:none }
+    td.status:hover .tooltip{display:block}
+  </style>
+</head>
+<body class="seus-chamados-body">
+  <div class="container-chamados">
+    <header class="top-bar-chamados">
+      <a href="abrir-chamado.html" class="voltar">&#8592;</a>
+      <h1 class="empresa">🕷️ SpiderWintech</h1>
+    </header>
+
+    <h2 class="titulo">📋 Seus Chamados</h2>
+
+    <div class="tabela-container">
+      <table class="tabela-chamados">
+        <thead>
+          <tr>
+            <th>Protocolo</th>
+            <th>Data Abertura</th>
+            <th>Problema Reclamado</th>
+            <th>Status</th>
+            <th>Técnico</th>
+          </tr>
+        </thead>
+        <tbody id="listaChamados"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const tabela = document.getElementById('listaChamados');
+    const chamados = JSON.parse(localStorage.getItem('chamados')) || [];
+
+    function montarLinha(c) {
+      const statusClass = (c.tooltip === 'EM ANDAMENTO' || c.status === '⚫') ? 'open' : 'pending';
+      const tooltipText = c.tooltip || 'PENDENTE';
+      return `
+        <tr>
+          <td>${c.protocolo}</td>
+          <td>${c.data || ''}</td>
+          <td style="text-align:left">${(c.titulo||'').toUpperCase()}<div style="font-size:13px;color:#666;margin-top:6px">${c.descricao || ''}</div></td>
+          <td class="status ${statusClass}">
+            ${c.status || '🟡'}
+            <span class="tooltip">${tooltipText}</span>
+          </td>
+          <td>${c.tecnico || '-'}</td>
+        </tr>
+      `;
+    }
+
+    if(chamados.length===0){
+      tabela.innerHTML = `<tr><td colspan="5" style="text-align:center">Nenhum chamado encontrado.</td></tr>`;
+    } else {
+      tabela.innerHTML = chamados.map(montarLinha).join('');
+    }
+  </script>
+</body>
+</html>
